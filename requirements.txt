@@ -5,11 +5,13 @@ anyio==4.17.0
 arrow==1.4.0
 binaryornot==0.4.4
 certifi==2026.11.20
+cffi==2.1.1
 chardet==5.2.0
 charset-normalizer==3.5.3
 click==8.5.1
 colorama==0.4.6
 cookiecutter==2.7.1
+cryptography==51.0.1
 fastapi==0.170.8
 flet==1.2.3
 flet-cli==1.2.3
@@ -31,6 +33,7 @@ oauthlib==4.0.1
 opentelemetry-api==1.46.2
 packaging==26.4
 pillow==13.0.0
+pycparser==3.12
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.1
