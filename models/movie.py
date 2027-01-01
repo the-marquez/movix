@@ -16,8 +16,8 @@ class Movie(Base):
         return f"<Movie(id={self.id}, title='{self.title}', description='{self.description}', rating={self.rating})>"
     
 
-if __name__ == "__main__":
+# if __name__ == "__main__":
     
-    # Ejemplo de uso de la clase Movie: python -m models.movie
-    movie = Movie(title="Inception", description="A mind-bending thriller", rating=2)
-    print(movie)
+#     # Ejemplo de uso de la clase Movie: python -m models.movie
+#     movie = Movie(title="Inception", description="A mind-bending thriller", rating=2)
+#     print(movie)
