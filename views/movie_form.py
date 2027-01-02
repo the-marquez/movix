@@ -1,18 +1,27 @@
-
 from collections.abc import Callable
 import flet as ft
-from services.movie_service import create_movie
+from models import Movie
+from services.movie_service import create_movie, update_movie
 
 
 def build_movie_form_view(
     page: ft.Page,
     on_cancel: Callable[[], None],
     on_saved: Callable[[str], None],
+    movie: Movie | None = None,
 ) -> ft.Column:
-    """Construye el formulario para registrar una nueva película."""
-    title_input = ft.TextField(label="Título", max_length=100, autofocus=True)
+    """Formulario reutilizable para crear o editar una película."""
+    is_editing = movie is not None
+
+    title_input = ft.TextField(
+        label="Título",
+        value=movie.title if is_editing else "",
+        max_length=100,
+        autofocus=True,
+    )
     description_input = ft.TextField(
         label="Descripción",
+        value=movie.description if is_editing else "",
         max_length=255,
         multiline=True,
         min_lines=3,
@@ -20,6 +29,7 @@ def build_movie_form_view(
     )
     rating_input = ft.TextField(
         label="Rating (1 - 10)",
+        value=str(movie.rating) if is_editing else "",
         keyboard_type=ft.KeyboardType.NUMBER,
         width=180,
     )
@@ -43,19 +53,31 @@ def build_movie_form_view(
             page.update()
             return
 
-        create_movie(title=title, description=description, rating=rating)
-        on_saved(title)
+        if is_editing:
+            update_movie(movie.id, title=title, description=description, rating=rating)
+            on_saved(f"Película '{title}' actualizada.")
+        else:
+            create_movie(title=title, description=description, rating=rating)
+            on_saved(f"Película '{title}' agregada.")
 
     return ft.Column(
         controls=[
-            ft.Text("Nueva película", size=20, weight=ft.FontWeight.W_600),
+            ft.Text(
+                "Editar película" if is_editing else "Nueva película",
+                size=20,
+                weight=ft.FontWeight.W_600,
+            ),
             title_input,
             description_input,
             rating_input,
             ft.Row(
                 controls=[
                     ft.OutlinedButton("Cancelar", on_click=lambda _: on_cancel()),
-                    ft.FilledButton("Guardar", icon=ft.Icons.SAVE, on_click=handle_save),
+                    ft.FilledButton(
+                        "Actualizar" if is_editing else "Guardar",
+                        icon=ft.Icons.SAVE,
+                        on_click=handle_save,
+                    ),
                 ],
                 alignment=ft.MainAxisAlignment.END,
                 spacing=10,

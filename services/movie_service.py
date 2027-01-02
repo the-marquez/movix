@@ -27,6 +27,30 @@ def create_movie(title: str, description: str, rating: int) -> Movie:
         session.refresh(movie)
         return movie
 
+def update_movie(movie_id: int, title: str, description: str, rating: int) -> Movie | None:
+    """Actualiza los datos de una película existente."""
+    with SessionLocal() as session:
+        movie = session.get(Movie, movie_id)
+        if movie is None:
+            return None
+        movie.title = title
+        movie.description = description
+        movie.rating = rating
+        session.commit()
+        session.refresh(movie)
+        return movie
+
+
+def delete_movie(movie_id: int) -> bool:
+    """Elimina una película por su ID. Devuelve True si existía."""
+    with SessionLocal() as session:
+        movie = session.get(Movie, movie_id)
+        if movie is None:
+            return False
+        session.delete(movie)
+        session.commit()
+        return True
+
 
 # if __name__ == "__main__":
 #     # 1. Insertar una película de prueba (comenta esto después de la primera corrida)

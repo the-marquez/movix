@@ -1,7 +1,6 @@
 
 import flet as ft
 
-
 def show_toast(page: ft.Page, message: str, is_error: bool = False) -> None:
     """Muestra una notificación temporal en la parte inferior."""
     page.overlay.clear()
