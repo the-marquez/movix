@@ -28,17 +28,17 @@ def create_movie(title: str, description: str, rating: int) -> Movie:
         return movie
 
 
-if __name__ == "__main__":
-    # 1. Insertar una película de prueba (comenta esto después de la primera corrida)
-    nueva = create_movie(
-        title="The Dark Knight",
-        description="Batman enfrenta al Joker, un criminal que busca sumir a Gotham en el caos.",
-        rating=10,
-    )
-    print("Creada:", nueva)
+# if __name__ == "__main__":
+#     # 1. Insertar una película de prueba (comenta esto después de la primera corrida)
+#     nueva = create_movie(
+#         title="The Dark Knight",
+#         description="Batman enfrenta al Joker, un criminal que busca sumir a Gotham en el caos.",
+#         rating=10,
+#     )
+#     print("Creada:", nueva)
 
-    # 2. Consultar todas las películas
-    peliculas = get_all_movies()
-    print("\nListado en movix_db:")
-    for pelicula in peliculas:
-        print(" -", pelicula)
+#     # 2. Consultar todas las películas
+#     peliculas = get_all_movies()
+#     print("\nListado en movix_db:")
+#     for pelicula in peliculas:
+#         print(" -", pelicula)
